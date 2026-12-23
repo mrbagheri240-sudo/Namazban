@@ -1,11 +1,24 @@
-const CACHE="namazban-static-v1";
+const CACHE="namazban-static-v3";
+const QURAN_CACHE="namazban-quran-v1";
+const QURAN_HOST="https://cdn.globalquran.com/";
 const FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("namazban-static-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
  if(e.request.method!=="GET")return;
- e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{
-  if(res&&res.ok&&new URL(e.request.url).origin===self.location.origin){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}
-  return res;
- }).catch(()=>caches.match("./index.html"))));
+ const url=new URL(e.request.url);
+ if(url.origin===QURAN_HOST.slice(0,-1)){
+  e.respondWith(caches.open(QURAN_CACHE).then(async cache=>{
+   const cached=await cache.match(e.request);
+   if(cached)return cached;
+   try{const response=await fetch(e.request);if(response&&response.ok&&response.type!=="opaque")await cache.put(e.request,response.clone());return response;}
+   catch(err){return new Response("Offline data unavailable",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});}
+  }));return;
+ }
+ if(url.origin!==self.location.origin)return;
+ e.respondWith(caches.open(CACHE).then(async cache=>{
+  const hit=await cache.match(e.request);if(hit)return hit;
+  try{const response=await fetch(e.request);if(response&&response.ok)await cache.put(e.request,response.clone());return response;}
+  catch(err){return e.request.mode==="navigate"?(await cache.match("./index.html"))||new Response("Offline",{status:503}):new Response("Offline",{status:503});}
+ }));
 });

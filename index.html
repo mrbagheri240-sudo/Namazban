@@ -3,16 +3,35 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#176b49"><meta name="description" content="نمازبان؛ دفتر ثبت و پیگیری نمازها">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
 <title>نمازبان</title>
 <style>
 :root{color-scheme:light;--bg:#f3f7f4;--card:#fff;--text:#17251d;--muted:#68776e;--line:#e1e9e3;--green:#176b49;--gs:#e4f3e9;--amber:#a96b17;--as:#fbf0dc;--red:#a43b32}
 *{box-sizing:border-box}body{margin:0;padding:calc(14px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}main{max-width:720px;margin:auto}.top{text-align:center;padding:10px 0 18px}.logo{width:54px;height:54px;border-radius:17px;background:var(--green);display:grid;place-items:center;color:white;font-size:27px;margin:0 auto 10px}.top h1{font-size:25px;margin:0 0 6px}.muted{color:var(--muted);font-size:12px}
 .summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.prayer{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px}.stat{text-align:center}.stat strong{display:block;font-size:29px;margin-top:7px}.green{color:var(--green)}.amber{color:var(--amber)}
 .progress-head{display:flex;justify-content:space-between;font-size:13px;margin:18px 2px 8px}.track{height:9px;border-radius:20px;background:#dfe9e2;overflow:hidden}.fill{height:100%;width:0;background:var(--green);transition:width .2s}.section-title{font-size:16px;margin:22px 2px 10px}
-.prayer{margin:10px 0}.prayer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.prayer-head strong{font-size:15px}.pill{font-size:11px;color:var(--muted);background:#f0f4f1;padding:5px 8px;border-radius:20px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:9px}.counter{background:#f6f8f6;border-radius:12px;padding:10px}.counter label{font-size:12px;color:var(--muted)}.num{font-size:24px;font-weight:bold;margin:7px 0}.buttons{display:flex;gap:7px}.buttons button{flex:1}
+.prayer{margin:10px 0}.prayer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.prayer-head strong{font-size:15px}.pill{font-size:11px;color:var(--muted);background:#f0f4f1;padding:5px 8px;border-radius:20px}.prayer-head .head-actions{display:flex;align-items:center;gap:7px}.delete-type{min-height:30px;padding:5px 9px;border-radius:8px;background:#f9e9e6;color:var(--red);font-size:11px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:9px}.counter{background:#f6f8f6;border-radius:12px;padding:10px}.counter label{font-size:12px;color:var(--muted)}.num{font-size:24px;font-weight:bold;margin:7px 0}.buttons{display:flex;gap:7px}.buttons button{flex:1}
 button{border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:bold;cursor:pointer;min-height:40px}button:disabled{opacity:.35;cursor:not-allowed}.add{background:var(--gs);color:#125d3b}.sub{background:#e8eeea;color:#35473b}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.tool-grid button{font-size:12px;background:#e5eee8;color:#284536}.tool-grid .danger{background:#f9e9e6;color:var(--red)}.status{text-align:center;font-size:12px;color:var(--green);min-height:20px}.hint{font-size:11px;line-height:1.9;color:var(--muted);margin:12px 2px}.install{display:none;width:100%;margin:12px 0;background:var(--green);color:white}.install.show{display:block}
 .modal-backdrop{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.open{display:flex}.modal{width:100%;max-width:430px;background:white;color:#17251d;border-radius:18px;padding:18px}.modal h2{font-size:18px;margin:0 0 12px}.modal input{width:100%;padding:12px;border:1px solid #ccd8cf;border-radius:10px;font:inherit;margin:7px 0 12px}.modal-actions{display:flex;gap:8px}.modal-actions button{flex:1}.primary{background:var(--green);color:white}.cancel{background:#e8eeea;color:#33453a}
+
+.quran-launch{margin:8px 0 18px;width:100%;background:#176b49;color:#fff}
+#quranSection{display:none;margin:18px 0 26px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+#quranSection.open{display:block}
+.quran-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.quran-top h2{font-size:18px;margin:0}
+.quran-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.quran-controls select,.quran-controls button{min-width:0;width:100%;padding:10px;border:1px solid #d5e0d8;border-radius:10px;background:#f8faf8;color:var(--text);font:inherit}
+.quran-controls button{background:#e4f3e9;color:#125d3b;font-weight:bold}
+.quran-progress{font-size:12px;color:var(--muted);min-height:20px;margin:8px 0}
+.ayah{padding:14px 4px;border-bottom:1px solid var(--line)}
+.ayah:last-child{border-bottom:0}
+.ayah-ar{font-family:"Noto Naskh Arabic", "Amiri", "Scheherazade New", serif;font-size:26px;line-height:2.15;text-align:justify;direction:rtl;color:#17251d}
+.ayah-fa{font-size:15px;line-height:2;text-align:right;color:#405247;margin-top:8px}
+.ayah-no{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:#e4f3e9;color:#176b49;font:12px Tahoma;margin:0 4px}
+.quran-credit{font-size:10px;line-height:1.9;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.quran-close{background:#e8eeea;color:#33453a;min-height:34px;padding:6px 10px}
+@media(max-width:420px){.quran-controls{grid-template-columns:1fr}.ayah-ar{font-size:24px}}
+
 @media(min-width:600px){body{padding-top:28px}.prayer{padding:16px}.tool-grid{grid-template-columns:repeat(4,1fr)}}
 </style></head>
 <body><main>
@@ -23,12 +42,24 @@ button{border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:bo
 <div class="tool-grid"><button id="newType">＋ افزودن نوع نماز</button><button id="backup">تهیه نسخه پشتیبان</button><button id="restore">بازیابی نسخه پشتیبان</button><button class="danger" id="reset">صفر کردن شمارنده‌ها</button></div>
 <button id="install" class="install">نصب نمازبان روی گوشی</button><div id="saveState" class="status" role="status">ذخیره خودکار فعال است.</div>
 <p class="hint">اطلاعات به‌صورت محلی روی همین دستگاه ذخیره می‌شود و به سرور ارسال نمی‌شود. برای انتقال به دستگاه دیگر یا جلوگیری از پاک شدن اطلاعات، نسخه پشتیبان بگیر.</p>
+<button class="quran-launch" id="openQuran" type="button">📖 مطالعه قرآن و ترجمه فارسی</button>
+<section id="quranSection" aria-label="قرآن و ترجمه">
+ <div class="quran-top"><h2>قرآن کریم</h2><button class="quran-close" id="closeQuran" type="button">بازگشت</button></div>
+ <div class="muted">متن عربی با رسم‌الخط عثمانی و حرکات کامل</div>
+ <div class="quran-controls">
+  <select id="surahSelect" aria-label="انتخاب سوره"></select>
+  <button id="downloadQuran" type="button">دریافت همه سوره‌ها برای آفلاین</button>
+ </div>
+ <div id="quranProgress" class="quran-progress" role="status">برای مطالعه، یک سوره را انتخاب کن.</div>
+ <div id="ayahList"></div>
+ <div class="quran-credit">متن عربی عثمانی: پروژه Tanzil، نسخه ارائه‌شده از طریق Global Quran. ترجمه فارسی: محمدمهدی فولادوند؛ منبع داده Global Quran و شرایط استفاده ترجمه در Tanzil. ترجمه، برگردان معنای آیات است و جایگزین متن عربی قرآن نیست. <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a> · <a href="https://tanzil.net/trans/" target="_blank" rel="noopener">شرایط ترجمه</a></div>
+</section>
 <input type="file" id="file" accept=".json,application/json" hidden></main>
 <div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true"><div class="modal"><h2>افزودن نوع نماز</h2><label class="muted" for="typeName">نام نماز</label><input id="typeName" maxlength="50" placeholder="مثلاً نماز آیات"><div class="modal-actions"><button class="primary" id="saveType">افزودن</button><button class="cancel" id="cancelType">انصراف</button></div></div></div>
 <script>
 (function(){
 "use strict";
-var KEY="namazban_data_v1",defaults=[
+var KEY="namazban_data_v1",protectedNames=["نماز صبح","نماز ظهر","نماز عصر","نماز مغرب","نماز عشا"],defaults=[
 {name:"نماز صبح",done:0,missed:0},{name:"نماز ظهر",done:0,missed:0},{name:"نماز عصر",done:0,missed:0},{name:"نماز مغرب",done:0,missed:0},{name:"نماز عشا",done:0,missed:0},{name:"سایر نمازها",done:0,missed:0}];
 var $=function(id){return document.getElementById(id);};
 function fa(n){return Number(n).toLocaleString("fa-IR");}
@@ -42,8 +73,18 @@ function change(i,k,d){if(data[i][k]+d<0)return;data[i][k]+=d;save();render();}
 function render(){
  var host=$("list");host.innerHTML="";
  data.forEach(function(p,i){
-  var card=el("article","prayer"),head=el("div","prayer-head");
-  head.append(el("strong","",p.name),el("span","pill",fa(p.done+p.missed)+" مورد"));card.append(head);
+  var card=el("article","prayer"),head=el("div","prayer-head"),headActions=el("div","head-actions");
+  head.append(el("strong","",p.name));
+  headActions.append(el("span","pill",fa(p.done+p.missed)+" مورد"));
+  if(!protectedNames.includes(p.name)){
+   var del=el("button","delete-type","حذف");del.type="button";del.setAttribute("aria-label","حذف "+p.name);
+   del.addEventListener("click",function(){
+    if(!confirm("«"+p.name+"» و شمارنده‌های آن حذف شوند؟ این کار قابل بازگشت نیست."))return;
+    data.splice(i,1);save();render();
+   });
+   headActions.append(del);
+  }
+  head.append(headActions);card.append(head);
   var cols=el("div","cols");
   [["done","خوانده‌شده","green"],["missed","خوانده‌نشده","amber"]].forEach(function(s){
    var box=el("div","counter");box.append(el("label","",s[1]),el("div","num "+s[2],fa(p[s[0]])));
@@ -67,6 +108,69 @@ $("reset").onclick=function(){if(!confirm("همه شمارنده‌ها صفر �
 $("backup").onclick=function(){var b=new Blob([JSON.stringify({app:"namazban",version:1,items:data},null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=el("a");a.href=u;a.download="namazban-backup.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200);};
 $("restore").onclick=function(){$("file").click();};
 $("file").onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result),a=clean(Array.isArray(o)?o:o.items);if(!a.length)throw Error();if(!confirm("اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟"))return;data=a;save();render();alert("بازیابی انجام شد.");}catch(x){alert("فایل پشتیبان معتبر نیست.");}finally{$("file").value="";}};r.readAsText(f);};
+
+// Quran reader: verse text is fetched unchanged from Global Quran CDN and cached by the service worker.
+var surahs=[
+['الفاتحة',7],['البقرة',286],['آل عمران',200],['النساء',176],['المائدة',120],['الأنعام',165],['الأعراف',206],['الأنفال',75],['التوبة',129],['يونس',109],['هود',123],['يوسف',111],['الرعد',43],['إبراهيم',52],['الحجر',99],['النحل',128],['الإسراء',111],['الكهف',110],['مريم',98],['طه',135],['الأنبياء',112],['الحج',78],['المؤمنون',118],['النور',64],['الفرقان',77],['الشعراء',227],['النمل',93],['القصص',88],['العنكبوت',69],['الروم',60],['لقمان',34],['السجدة',30],['الأحزاب',73],['سبأ',54],['فاطر',45],['يس',83],['الصافات',182],['ص',88],['الزمر',75],['غافر',85],['فصلت',54],['الشورى',53],['الزخرف',89],['الدخان',59],['الجاثية',37],['الأحقاف',35],['محمد',38],['الفتح',29],['الحجرات',18],['ق',45],['الذاريات',60],['الطور',49],['النجم',62],['القمر',55],['الرحمن',78],['الواقعة',96],['الحديد',29],['المجادلة',22],['الحشر',24],['الممتحنة',13],['الصف',14],['الجمعة',11],['المنافقون',11],['التغابن',18],['الطلاق',12],['التحريم',12],['الملك',30],['القلم',52],['الحاقة',52],['المعارج',44],['نوح',28],['الجن',28],['المزمل',20],['المدثر',56],['القيامة',40],['الإنسان',31],['المرسلات',50],['النبأ',40],['النازعات',46],['عبس',42],['التكوير',29],['الانفطار',19],['المطففين',36],['الانشقاق',25],['البروج',22],['الطارق',17],['الأعلى',19],['الغاشية',26],['الفجر',30],['البلد',20],['الشمس',15],['الليل',21],['الضحى',11],['الشرح',8],['التين',8],['العلق',19],['القدر',5],['البينة',8],['الزلزلة',8],['العاديات',11],['القارعة',11],['التكاثر',8],['العصر',3],['الهمزة',9],['الفيل',5],['قريش',4],['الماعون',7],['الكوثر',3],['الكافرون',6],['النصر',3],['المسد',5],['الإخلاص',4],['الفلق',5],['الناس',6]
+];
+var quranSection=$('quranSection'),surahSelect=$('surahSelect'),ayahList=$('ayahList'),quranProgress=$('quranProgress');
+surahs.forEach(function(s,i){var o=document.createElement('option');o.value=String(i+1);o.textContent='سورة '+fa(i+1)+' - '+s[0]+' ('+fa(s[1])+' آیه)';surahSelect.append(o);});
+var QURAN_CACHE='namazban-quran-v1',surahLoadToken=0;
+function quranUrl(kind,n){return 'https://cdn.globalquran.com/quran_data/surah/'+kind+'/'+n+'.txt';}
+async function getSurah(kind,n){
+ var url=quranUrl(kind,n),response=null;
+ if('caches' in window){try{var cache=await caches.open(QURAN_CACHE);response=await cache.match(url);}catch(cacheError){}}
+ if(!response){
+  if(!navigator.onLine)throw Error('OFFLINE_MISSING');
+  response=await fetch(url,{cache:'no-store'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  if('caches' in window){var cacheForWrite=await caches.open(QURAN_CACHE);await cacheForWrite.put(url,response.clone());}
+ }
+ var j=await response.json(),root=j&&j[kind];
+ if(!root)throw Error('ساختار داده نامعتبر است');
+ var keys=Object.keys(root).sort((a,b)=>Number(a)-Number(b));
+ var verses=keys.map(k=>root[k]&&root[k].verse);
+ if(!verses.length||verses.some(v=>typeof v!=='string'||!v.trim()))throw Error('متن آیات ناقص است');
+ return verses;
+}
+async function loadSurah(n){
+ n=Number(n);var meta=surahs[n-1];if(!meta)return;
+ var token=++surahLoadToken;
+ quranProgress.textContent='در حال دریافت سوره '+meta[0]+'…';ayahList.innerHTML='';
+ try{
+  var pair=await Promise.all([getSurah('quran-uthmani',n),getSurah('fa.fooladvand',n)]);
+  if(token!==surahLoadToken)return;
+  if(pair[0].length!==pair[1].length||pair[0].length!==meta[1])throw Error('تعداد آیات با اطلاعات سوره تطبیق ندارد');
+  var frag=document.createDocumentFragment();
+  pair[0].forEach(function(ar,i){var a=el('article','ayah'),arText=el('div','ayah-ar'),faText=el('div','ayah-fa');arText.textContent=ar;var no=el('span','ayah-no',fa(i+1));faText.append(no,document.createTextNode(pair[1][i]));a.append(arText,faText);frag.append(a);});
+  ayahList.replaceChildren(frag);quranProgress.textContent='سوره '+meta[0]+' · '+fa(pair[0].length)+' آیه'+(navigator.onLine?'':' · از حافظه آفلاین');
+ }catch(err){
+  if(token!==surahLoadToken)return;
+  quranProgress.textContent=err.message==='OFFLINE_MISSING'?'این سوره هنوز ذخیره نشده است؛ برای دریافت اولیه اینترنت لازم است.':'دریافت سوره ممکن نشد. اتصال اینترنت یا فضای ذخیره‌سازی را بررسی و دوباره تلاش کن.';
+ }
+}
+$('openQuran').onclick=function(){quranSection.classList.add('open');$('openQuran').hidden=true;loadSurah(surahSelect.value);quranSection.scrollIntoView({behavior:'smooth',block:'start'});};
+$('closeQuran').onclick=function(){quranSection.classList.remove('open');$('openQuran').hidden=false;window.scrollTo({top:0,behavior:'smooth'});};
+surahSelect.onchange=function(){loadSurah(surahSelect.value);};
+$('downloadQuran').onclick=async function(){
+ var btn=$('downloadQuran');if(!navigator.onLine){quranProgress.textContent='برای دریافت همه سوره‌ها، ابتدا به اینترنت وصل شو.';return;}
+ if(!('caches' in window)){quranProgress.textContent='این مرورگر از ذخیره‌سازی آفلاین پشتیبانی نمی‌کند.';return;}
+ if(!confirm('دریافت هر ۱۱۴ سوره (متن عربی و ترجمه) برای استفاده آفلاین آغاز شود؟ ممکن است چند دقیقه طول بکشد.'))return;
+ btn.disabled=true;var done=0,failed=[];quranProgress.textContent='آماده‌سازی دریافت آفلاین…';
+ try{
+  await caches.open(QURAN_CACHE);
+  var jobs=[];for(var n=1;n<=114;n++)jobs.push(n);var next=0;
+  async function worker(){while(next<jobs.length){var n=jobs[next++];try{
+   var pair=await Promise.all([getSurah('quran-uthmani',n),getSurah('fa.fooladvand',n)]);
+   if(pair[0].length!==surahs[n-1][1]||pair[1].length!==surahs[n-1][1])throw Error('تعداد آیات نامعتبر');
+  }catch(e){failed.push(n);}done++;quranProgress.textContent='ذخیره آفلاین: '+fa(done)+' از ۱۱۴ سوره';}}
+  await Promise.all([worker(),worker(),worker()]);
+ }catch(e){failed.push('ذخیره‌سازی');}
+ btn.disabled=false;
+ if(failed.length)quranProgress.textContent='دریافت کامل نشد. موارد ناموفق: '+failed.map(x=>typeof x==='number'?fa(x):x).join('، ')+'. دوباره تلاش کن.';
+ else quranProgress.textContent='هر ۱۱۴ سوره و ترجمه با موفقیت در حافظه آفلاین ذخیره شد.';
+};
+
 var deferred=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;$("install").classList.add("show");});
 $("install").onclick=async function(){if(!deferred){alert("از منوی Chrome گزینه Install app یا Add to Home screen را انتخاب کن.");return;}deferred.prompt();await deferred.userChoice;deferred=null;$("install").classList.remove("show");};
