@@ -1,4 +1,4 @@
-const CACHE="namazban-static-v3";
+const CACHE="namazban-static-v4";
 const QURAN_CACHE="namazban-quran-v1";
 const QURAN_HOST="https://cdn.globalquran.com/";
 const FILES=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
